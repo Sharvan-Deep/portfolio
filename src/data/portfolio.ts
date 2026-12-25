@@ -97,13 +97,20 @@ export interface CertificationItem {
   credentialUrl?: string;
 }
 
-export const RESUME_FILENAME = "Sharvandeep_Bhardwaj_Kancharana_Resume.pdf";
+export const RESUME_FILENAME = "SharvandeepCV.pdf";
+
+function normalizeSiteUrl(raw: string | undefined): string {
+  const value = raw?.trim();
+  if (!value) return "https://sharvandeep.dev";
+  if (/^https?:\/\//i.test(value)) return value.replace(/\/+$/, "");
+  return `https://${value.replace(/\/+$/, "")}`;
+}
 
 export const portfolio = {
   /**
    * Update SITE_URL (or set NEXT_PUBLIC_SITE_URL in Vercel) after deploying.
    */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sharvandeep.dev",
+  siteUrl: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
 
   identity: {
     name: "Sharvandeep Bhardwaj Kancharana",
