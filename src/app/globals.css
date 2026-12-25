@@ -1,26 +1,395 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #050508;
+  --color-surface: #0e0e14;
+  --color-surface-elevated: #14141d;
+  --color-surface-hover: #1b1b26;
+  --color-foreground: #f5f3f0;
+  --color-muted: #b0aca8;
+  --color-subtle: #827e7a;
+  --color-accent: #ff2e4c;
+  --color-accent-blue: #3b82f6;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-dim: rgba(255, 46, 76, 0.14);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 46, 76, 0.4);
+
+  --font-sans: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ptr-x: 50vw;
+  --ptr-y: 35vh;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050508;
+  color: #f5f3f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050508;
+  color: #f5f3f0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom cursor enabled cleanly on desktop fine-pointer devices */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background-color: rgba(255, 46, 76, 0.34);
+  color: #ffffff;
+}
+
+/* Subtle architectural grid background */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Pointer-reactive diffused ambient glow across full page (positioned via transform in JS) */
+.ambient-pointer-light {
+  pointer-events: none;
+}
+
+/* Premium glossy translucent obsidian surface (lightweight GPU blur for silky scroll) */
+.gloss-surface {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 52px -28px rgba(0, 0, 0, 0.85);
+}
+
+/* Glossy hover sweep for primary CTAs & interactive buttons */
+.gloss-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gloss-btn::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 52%;
+  transform: skewX(-22deg) translate3d(-120%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gloss-btn:hover::before,
+.gloss-btn:focus-visible::before {
+  transform: skewX(-22deg) translate3d(380%, 0, 0);
+}
+
+.gloss-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Interactive prismatic crimson/violet/blue backlight for cards */
+.card-backlight {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.card-backlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgba(255, 46, 76, 0.14),
+    rgba(139, 92, 246, 0.08) 32%,
+    rgba(59, 130, 246, 0.04) 52%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+.card-backlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgba(255, 82, 108, 0.78),
+    rgba(139, 92, 246, 0.45) 40%,
+    rgba(59, 130, 246, 0.2) 62%,
+    transparent 78%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+.card-backlight:hover::before,
+.card-backlight:focus-within::before,
+.card-backlight:hover::after,
+.card-backlight:focus-within::after {
+  opacity: 1;
+}
+
+.card-backlight:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px -24px rgba(255, 46, 76, 0.28),
+    0 0 40px -20px rgba(139, 92, 246, 0.24);
+}
+
+.card-backlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Vibrant GPU-composited ambient keyframes */
+@keyframes aurora-drift-1 {
+  0%, 100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, 7%, 0) scale(1.14);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% {
+    transform: translate3d(6%, 3%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-9%, -5%, 0) scale(0.94);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% {
+    transform: translate3d(-4%, 4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7%, -7%, 0) scale(1.12);
+  }
+}
+
+@keyframes scan-vertical {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes spin-very-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-crimson {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 76, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 46, 76, 0);
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-drift-1 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-2 {
+  animation: aurora-drift-2 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-3 {
+  animation: aurora-drift-3 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-scan {
+  animation: scan-vertical 13s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scan-delayed {
+  animation: scan-vertical 17s linear infinite;
+  animation-delay: -7s;
+  will-change: transform, opacity;
+}
+
+.animate-particle-drift {
+  animation: particle-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-very-slow {
+  animation: spin-very-slow 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-pulse-crimson {
+  animation: pulse-crimson 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3,
+  .animate-scan,
+  .animate-scan-delayed,
+  .animate-particle-drift,
+  .animate-float-slow,
+  .animate-spin-very-slow,
+  .animate-pulse-crimson {
+    animation: none !important;
+  }
+  .card-backlight:hover,
+  .tilt-card {
+    transform: none !important;
+  }
+  .gloss-btn::before {
+    display: none;
+  }
+  .ambient-pointer-light {
+    display: none;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b1820;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2e4c;
+}
+
+/* Print optimization for /resume */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    cursor: auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .card-backlight::before,
+  .card-backlight::after {
+    display: none !important;
+  }
 }
