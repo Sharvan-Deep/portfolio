@@ -59,6 +59,21 @@ export default function ResumePage() {
               <span>{portfolio.identity.location}</span>
               <span>{portfolio.identity.degreeShort}</span>
             </div>
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-[#a8a4a0] print:text-neutral-700">
+              {portfolio.socials
+                .filter((s) => s.url)
+                .map((s) => (
+                  <a
+                    key={s.id}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#ff2e4c] hover:decoration-[#ff2e4c]"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+            </div>
           </header>
 
           {/* Summary */}

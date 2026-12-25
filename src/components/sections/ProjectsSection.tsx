@@ -75,8 +75,8 @@ export function ProjectsSection() {
 
   const flagship = portfolio.projects[0];
   const featured = portfolio.projects[1];
-  const pairTop = portfolio.projects.slice(2, 4);
-  const pairBottom = portfolio.projects.slice(4, 6);
+  const thirdProject = portfolio.projects[2];
+  const pairBottom = portfolio.projects.slice(3, 5);
 
   return (
     <section
@@ -91,7 +91,7 @@ export function ProjectsSection() {
             description="Each project breaks down the problem, system architecture, key engineering decisions, and current build status."
           />
           <p className="font-mono text-[11px] tracking-[0.12em] text-[#7c7875] uppercase">
-            06 Core Projects · 02 Lab Builds
+            05 Core Projects · 02 Lab Builds
           </p>
         </div>
 
@@ -224,54 +224,55 @@ export function ProjectsSection() {
           </TiltCard>
         </Reveal>
 
-        {/* PROJECTS 03 & 04 — EDITORIAL PAIR */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {pairTop.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 0.06} className="h-full">
-              <TiltCard maxTilt={3.6} className="h-full">
-                <article className="card-backlight gloss-surface flex h-full flex-col justify-between rounded-2xl border border-white/[0.12] bg-[#0c0c14]/78 p-6 hover:border-[#ff2e4c]/45 sm:p-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs tracking-[0.14em] text-[#a8a4a0]">
-                      PROJECT {project.index} · {project.category}
-                    </span>
-                    <StatusBadge status={project.status} />
+        {/* PROJECT 03 — FULL-WIDTH RAG CASE STUDY */}
+        {thirdProject && (
+          <Reveal delay={0.05} className="mt-6">
+            <TiltCard maxTilt={2.6}>
+              <article className="card-backlight gloss-surface flex h-full flex-col justify-between rounded-2xl border border-white/[0.12] bg-[#0c0c14]/78 p-6 hover:border-[#ff2e4c]/45 sm:p-8">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                  <div className="lg:col-span-6">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-mono text-xs tracking-[0.14em] text-[#a8a4a0]">
+                        PROJECT {thirdProject.index} · {thirdProject.category}
+                      </span>
+                      <StatusBadge status={thirdProject.status} />
+                    </div>
+
+                    <h3 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.025em] text-[#f5f3f0] sm:text-3xl">
+                      {thirdProject.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#a8a4a0] sm:text-[15px]">
+                      {thirdProject.summary}
+                    </p>
+
+                    <div className="mt-5">
+                      <TechChipList items={thirdProject.techStack} />
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(thirdProject)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5f3f0] transition-colors hover:text-[#ff2e4c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2e4c]"
+                      >
+                        <span>Inspect Architecture</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                      <ProjectExternalLinks links={thirdProject.links} />
+                    </div>
                   </div>
 
-                  <h3 className="mt-4 font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.02em] text-[#f5f3f0] sm:text-2xl">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#a8a4a0]">
-                    {project.summary}
-                  </p>
-
-                  <div className="mt-5">
-                    <ProjectVisual type={project.visualType} compact />
-                  </div>
-                </div>
-
-                <div className="mt-6 space-y-5 border-t border-white/[0.08] pt-5">
-                  <TechChipList items={project.techStack} />
-                  <div className="flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5f3f0] transition-colors hover:text-[#ff2e4c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2e4c]"
-                    >
-                      <span>Inspect Architecture</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                    <ProjectExternalLinks links={project.links} />
+                  <div className="lg:col-span-6">
+                    <ProjectVisual type={thirdProject.visualType} compact />
                   </div>
                 </div>
               </article>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
+            </TiltCard>
+          </Reveal>
+        )}
 
-        {/* PROJECTS 05 & 06 — COMPACT ARCHITECTURAL CARDS */}
+        {/* PROJECTS 04 & 05 — COMPACT ARCHITECTURAL CARDS */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {pairBottom.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.06} className="h-full">

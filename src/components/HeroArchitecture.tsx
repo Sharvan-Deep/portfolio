@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Cpu, Database, GitBranch, Layers, Mic, ShieldAlert } from "lucide-react";
+import { Cpu, Database, GitBranch, Layers, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ArchNode {
@@ -62,19 +62,8 @@ const NODES: ArchNode[] = [
     icon: ShieldAlert,
   },
   {
-    id: "edge",
-    layer: "05 · On-Device",
-    title: "Offline Voice & Vision",
-    subtitle: "whisper.cpp · Vosk fallback",
-    projectRef: "RoadGuardian AI · Gesture 3D",
-    detail:
-      "Always-on offline Android speech detection with LOW/MEDIUM/HIGH phrase weights and real-time MediaPipe hand-gesture modes.",
-    stack: ["Kotlin", "whisper.cpp", "Vosk", "OpenCV"],
-    icon: Mic,
-  },
-  {
     id: "evals",
-    layer: "06 · Local & Evals",
+    layer: "05 · Local & Evals",
     title: "Local LLM & Grading",
     subtitle: "Ollama · FastAPI · Docker",
     projectRef: "OpenEnv Meta Hackathon 2026",
@@ -109,7 +98,7 @@ export function HeroArchitecture() {
 
       {/* Node Grid */}
       <div className="relative mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {NODES.map((node) => {
+        {NODES.map((node, idx) => {
           const Icon = node.icon;
           const isSelected = node.id === selectedId;
           return (
@@ -120,6 +109,7 @@ export function HeroArchitecture() {
               onMouseEnter={() => setSelectedId(node.id)}
               className={cn(
                 "group relative flex flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2e4c]",
+                idx === NODES.length - 1 && "sm:col-span-2",
                 isSelected
                   ? "border-[#ff2e4c]/55 bg-[#ff2e4c]/[0.06]"
                   : "border-white/[0.08] bg-[#131317]/80 hover:border-white/20 hover:bg-[#17171c]"
@@ -187,9 +177,8 @@ export function HeroArchitecture() {
         </div>
       </motion.div>
 
-      <div className="relative mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] text-[#7c7875]">
-        <span>REQUEST → API → AI LAYER → EXECUTION</span>
-        <span className="text-[#a8a4a0]">06 MODULES</span>
+      <div className="relative mt-4 flex items-center justify-end font-mono text-[10px] tracking-[0.08em] text-[#7c7875]">
+        <span className="text-[#a8a4a0]">05 MODULES</span>
       </div>
     </div>
   );

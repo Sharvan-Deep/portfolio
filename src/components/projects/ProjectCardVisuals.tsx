@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowRight, CheckCircle2, FileText, GitMerge, Mic, ShieldAlert, Wrench } from "lucide-react";
+import { ArrowDown, ArrowRight, CheckCircle2, FileText, GitMerge, ShieldAlert, Wrench } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectVisualProps {
@@ -182,45 +182,6 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
               Output: Paper & Page Citations
             </span>
             <span className="text-[#a8a4a0]">+ Concept Map</span>
-          </div>
-        </div>
-      );
-
-    case "roadguardian-voice":
-      return (
-        <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0b0e] p-4 sm:p-5">
-          <div className="pointer-events-none absolute inset-0 bg-fine-grid opacity-40" />
-          <div className="relative flex items-center justify-between pb-3 font-mono text-[10px] tracking-[0.14em] text-[#7c7875] uppercase">
-            <span className="inline-flex items-center gap-1.5">
-              <Mic className="h-3 w-3 text-[#f59e0b]" aria-hidden="true" />
-              Offline Speech Fallback
-            </span>
-            <span className="text-[#f59e0b]">Ongoing</span>
-          </div>
-          <div className="relative grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-lg border border-white/[0.09] bg-[#131318] px-3 py-2.5">
-              <p className="font-mono text-[10px] text-[#a8a4a0]">Primary ASR</p>
-              <p className="mt-0.5 text-xs font-medium text-[#f5f3f0]">C++ whisper.cpp</p>
-            </div>
-            <div className="rounded-lg border border-dashed border-white/15 bg-[#131318]/70 px-3 py-2.5">
-              <p className="font-mono text-[10px] text-[#a8a4a0]">Fallback ASR</p>
-              <p className="mt-0.5 text-xs font-medium text-[#f5f3f0]">Vosk On-Device</p>
-            </div>
-          </div>
-          <div className="relative mt-2.5 flex items-center gap-2">
-            <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-[#a8a4a0]">
-              LOW
-            </span>
-            <span className="rounded border border-amber-400/30 bg-amber-400/[0.07] px-2 py-1 font-mono text-[10px] text-amber-300">
-              MEDIUM
-            </span>
-            <span className="rounded border border-red-400/35 bg-red-400/[0.08] px-2 py-1 font-mono text-[10px] text-red-300">
-              HIGH
-            </span>
-            <ArrowRight className="h-3 w-3 shrink-0 text-[#7c7875]" aria-hidden="true" />
-            <span className="truncate font-mono text-[10px] text-[#f5f3f0]">
-              SOS · SMS · Live Location
-            </span>
           </div>
         </div>
       );

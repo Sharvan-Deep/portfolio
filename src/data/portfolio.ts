@@ -42,7 +42,6 @@ export interface ProjectItem {
     | "barabari-escalation"
     | "bhumi-tool-calling"
     | "rag-citations"
-    | "roadguardian-voice"
     | "skill-tracking"
     | "career-assessment"
     | "openenv-routing"
@@ -148,10 +147,18 @@ export const portfolio = {
    * without embedded URLs, so none were fabricated.
    */
   socials: [
-    { id: "github", label: "GitHub", url: "" },
-    { id: "linkedin", label: "LinkedIn", url: "" },
-    { id: "leetcode", label: "LeetCode", url: "" },
-    { id: "hackerrank", label: "HackerRank", url: "" },
+    { id: "github", label: "GitHub", url: "https://github.com/sharvandeep" },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/sharvandeep-bhardwaj-kancharana/",
+    },
+    { id: "leetcode", label: "LeetCode", url: "https://leetcode.com/u/kl2400032427/" },
+    {
+      id: "hackerrank",
+      label: "HackerRank",
+      url: "https://www.hackerrank.com/profile/kl2400032427",
+    },
   ] as SocialLink[],
 
   resume: {
@@ -185,7 +192,7 @@ export const portfolio = {
         index: "03",
         title: "Systems Reliability",
         detail:
-          "Deterministic grading, weighted offline triggers, fallback pipelines (Whisper to Vosk), and containerized deployment.",
+          "Deterministic grading, structured fallback flows, layered validation, and containerized deployment.",
       },
     ],
   },
@@ -318,50 +325,8 @@ export const portfolio = {
       links: [],
     },
     {
-      id: "roadguardian-ai",
-      index: "04",
-      title: "RoadGuardian AI: Voice-Activated Emergency Assistant",
-      shortTitle: "RoadGuardian AI",
-      subtitle: "Android always-on offline speech detection & SOS escalation",
-      tier: "secondary",
-      status: "Ongoing",
-      year: "2026",
-      category: "Android · Offline Speech",
-      summary:
-        "An ongoing Android safety application exploring always-on offline speech recognition (whisper.cpp with Vosk fallback) and a weighted emergency-phrase detector triggering an SOS countdown, SMS, and live-location link.",
-      problem:
-        "Emergency assistance cannot depend solely on active cellular data or unlocking a screen to tap buttons — especially during roadside or high-stress incidents.",
-      whatIBuilt:
-        "An in-progress Kotlin Android prototype pairing on-device C++ (whisper.cpp) speech recognition with a Vosk fallback engine, weighted phrase severity detection (LOW / MEDIUM / HIGH), and an optional FastAPI + Ollama backend.",
-      engineeringDecisions: [
-        "Prioritized offline on-device recognition with whisper.cpp and a Vosk fallback path so core phrase monitoring does not depend on cloud connectivity.",
-        "Modeled phrase scoring with weighted LOW / MEDIUM / HIGH severity levels to separate benign speech from urgent SOS triggers before starting the countdown.",
-        "Kept the FastAPI + Ollama backend optional and Docker-packaged so core alerting remains decoupled from server availability.",
-      ],
-      implementationHighlights: [
-        "Ongoing development: Kotlin Android app with always-on monitoring architecture.",
-        "Dual offline speech-recognition pipeline: C++ (whisper.cpp) with Vosk fallback.",
-        "Weighted emergency-phrase detector classifying LOW, MEDIUM, and HIGH severity.",
-        "SOS countdown flow designed to dispatch SMS alerts with a live-location link.",
-        "Optional FastAPI and Ollama backend containerized with Docker.",
-      ],
-      techStack: [
-        "Kotlin",
-        "Android",
-        "C++ (whisper.cpp)",
-        "Vosk",
-        "FastAPI",
-        "Ollama",
-        "Docker",
-      ],
-      metricsLabel: "Ongoing Build · Offline Fallback",
-      visualType: "roadguardian-voice",
-      pendingGithubFromResume: true,
-      links: [],
-    },
-    {
       id: "skill-tracking-platform",
-      index: "05",
+      index: "04",
       title: "Skill Tracking Platform",
       shortTitle: "Skill Tracking Platform",
       subtitle: "Role-based certification verification & expiry-alert system",
@@ -392,7 +357,7 @@ export const portfolio = {
     },
     {
       id: "career-assessment-platform",
-      index: "06",
+      index: "05",
       title: "Career Assessment Platform",
       shortTitle: "Career Assessment API",
       subtitle: "Layered Spring Boot REST APIs for assessments & analysis",
@@ -497,8 +462,8 @@ export const portfolio = {
     {
       index: "01",
       category: "Programming Languages",
-      description: "Core languages across backend services, scripting, Android, and querying.",
-      items: ["Java", "Python", "JavaScript", "Kotlin", "C", "SQL"],
+      description: "Core languages across backend services, scripting, and querying.",
+      items: ["Java", "Python", "JavaScript", "C", "SQL"],
     },
     {
       index: "02",
@@ -522,8 +487,6 @@ export const portfolio = {
       items: [
         "Tool-calling agents",
         "RAG",
-        "FAISS",
-        "LangChain",
         "Ollama",
         "AWS Bedrock",
         "Whisper",
